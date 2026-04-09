@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Leaflet Map - Tooltip 3 Detik</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+<div id="map_pertama" style="width: 100%; height: 600px;"></div>
+
+<script>
+  // Inisialisasi map
+  var myMap = L.map('map_pertama')
+    .setView([-0.9285558, 100.3629103], 13);
+
+  // MapTiler (ganti API key)
+  L.tileLayer('https://api.maptiler.com/maps/streets/{z}/{x}/{y}.png?key=dYagsZPce5DqLOSH0QFc', {
+    attribution: '&copy; MapTiler & OpenStreetMap contributors',
+    maxZoom: 19
+  }).addTo(myMap);
+
+  // Icon bendera Indonesia
+  var iconIndonesia = L.icon({
+    iconUrl: 'https://flagcdn.com/w40/id.png',
+    iconSize: [40, 25],
+    iconAnchor: [20, 25],
+    popupAnchor: [0, -25]
+  });
+
+  // Fungsi tooltip 3 detik
+  function showTooltip3Detik(marker) {
+    marker.openTooltip();
+
+    setTimeout(function () {
+      marker.closeTooltip();
+    }, 3000);
+  }
+
+  // Marker 1
+  var marker1 = L.marker([-0.924381,100.3623671], { icon: iconIndonesia })
+    .addTo(myMap)
+    .bindTooltip("Masjid Raya Sumatera Barat")
+    .bindPopup("<b>Masjid Raya Sumatera Barat</b><br>Ikon arsitektur khas Minangkabau.");
+
+  marker1.on('click', function () {
+    showTooltip3Detik(this);
+  });
+
+  // Marker 2
+  var marker2 = L.marker([-0.9356182,100.3558622], { icon: iconIndonesia })
+    .addTo(myMap)
+    .bindTooltip("Kantor Gubernur Sumatera Barat")
+    .bindPopup("<b>Kantor Gubernur Sumatera Barat</b><br>Pusat pemerintahan Provinsi Sumbar.");
+
+  marker2.on('click', function () {
+    showTooltip3Detik(this);
+  });
+
+</script>
+
+</body>
+</html>
